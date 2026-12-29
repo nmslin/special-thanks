@@ -1,4 +1,4 @@
-# 特别鸣谢 (wp-thanks) — WordPress 插件
+# Special Thanks
 
 克制、编辑部风格的 WordPress 打赏与支持者致谢录插件，支持：
 
