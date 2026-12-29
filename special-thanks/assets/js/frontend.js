@@ -331,7 +331,7 @@
 						var isWx = gwStr.indexOf('wxpay') !== -1;
 						var isOther = gwStr === 'manual_other';
 						var displayName = String(it.display_name || '').trim() || '匿名支持者';
-						var isAnonRow = Boolean(it.is_anonymous) || displayName === '匿名' || displayName === '匿名支持者';
+						var isAnonRow = (Number(it.user_id || 0) <= 0) || Boolean(it.is_anonymous) || displayName === '匿名' || displayName === '匿名支持者';
 						var anonTag = isAnonRow ? '<span class="sl-tag-anon">匿名</span>' : '';
 						var initChar = escapeHtml(displayName.slice(0, 1));
 						var avatar = isAnonRow
@@ -345,7 +345,7 @@
 								avatar +
 								'<div class="sl-item-main">' +
 									'<div class="sl-item-meta">' +
-										'<span class="sl-donor-name">' + escapeHtml(it.display_name) + '</span>' +
+										'<span class="sl-donor-name">' + escapeHtml(displayName) + '</span>' +
 										anonTag +
 										'<span class="sl-item-date">' + escapeHtml(it.paid_date) + '</span>' +
 									'</div>' +

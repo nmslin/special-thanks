@@ -3,7 +3,7 @@
  * Plugin Name:       Special Thanks
  * Plugin URI:        https://github.com/nmslin/special-thanks
  * Description:       WordPress 特别鸣谢与赞赏插件，支持致谢墙展示、匿名/登录昵称、支付宝当面付、小豆支付、易付通、CSV 批量导入导出及 API 防篡改保险库。本插件由 <a href="https://www.nmsl.in" target="_blank" rel="noopener noreferrer">阴网</a> 开发制作。
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            阴网
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SL_VERSION', '1.2.0' );
+define( 'SL_VERSION', '1.3.0' );
 define( 'SL_PLUGIN_FILE', __FILE__ );
 define( 'SL_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SL_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

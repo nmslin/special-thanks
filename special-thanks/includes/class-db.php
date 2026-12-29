@@ -301,7 +301,7 @@ class SL_DB {
 			$amount     = number_format( ( (int) $row['amount_fen'] ) / 100, 2, '.', '' );
 			$uid        = (int) ( $row['user_id'] ?? 0 );
 			$clean_name = trim( (string) ( $row['display_name'] ?? '' ) );
-			$is_anon    = ! empty( $row['is_anonymous'] ) || in_array( $clean_name, array( '匿名', '匿名支持者' ), true );
+			$is_anon    = ( $uid <= 0 ) || ! empty( $row['is_anonymous'] ) || in_array( $clean_name, array( '匿名', '匿名支持者' ), true );
 			$avatar_url = ( $uid > 0 && ! $is_anon ) ? (string) get_avatar_url( $uid, array( 'size' => 72 ) ) : '';
 			$items[] = array(
 				'id'           => (int) $row['id'],

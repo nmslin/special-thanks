@@ -588,8 +588,8 @@
 }
 
 .sl-avatar.is-anon {
-	background: #f0f2f5;
-	color: #8c8c8c;
+	background: #e8eaed !important;
+	color: #8c8c8c !important;
 }
 
 .sl-item-main {
@@ -610,13 +610,29 @@
 	color: var(--sl-text);
 }
 
+.sl-item-badges {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 4px;
+	margin-top: 3px;
+}
+
+.sl-item-badges .sl-item-channel {
+	margin-top: 0;
+}
+
 .sl-tag-anon {
+	display: inline-block;
 	font-size: 11px;
-	color: #777777;
-	background: #f2f3f5;
-	padding: 0 5px;
-	border-radius: 2px;
-	line-height: 1.6;
+	line-height: 18px;
+	color: #666666;
+	background: #f0f2f5;
+	border: 1px solid #e2e4e8;
+	padding: 0 6px;
+	border-radius: 3px;
+	white-space: nowrap;
+	flex-shrink: 0;
 }
 
 .sl-item-date {

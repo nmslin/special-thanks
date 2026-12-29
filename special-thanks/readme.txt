@@ -4,7 +4,7 @@ Tags: donation, sponsor, alipay, payment, thank-you
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -28,12 +28,17 @@ Developed by [nmsl.in](https://www.nmsl.in).
 
 == Installation ==
 
-1. Upload the `special-thanks` folder to the `/wp-content/plugins/` directory, or upload `special-thanks-v1.2.0.zip` via Plugins -> Add New -> Upload Plugin.
+1. Upload the `special-thanks` folder to the `/wp-content/plugins/` directory, or upload `special-thanks-v1.3.0.zip` via Plugins -> Add New -> Upload Plugin.
 2. Activate the plugin through the Plugins menu in WordPress.
 3. Configure payment gateways and display settings from the plugin admin page.
 4. Add the `[wp_sponsor_wall]` shortcode to any page, or use the one-click page creator inside the plugin settings.
 
 == Changelog ==
+
+= 1.3.0 =
+* Fixed server-side rendering (`templates/sponsor-page.php`) so anonymous donations always display the gray default anonymous avatar and the `匿名` badge regardless of login state or custom nickname.
+* Moved the `匿名` badge to the right-side badge area (`.sl-item-badges`) of the supporter list alongside the payment channel badge.
+* Strengthened `.sl-avatar.is-anon` gray default styling and `.sl-tag-anon` contrast.
 
 = 1.2.0 =
 * Refined frontend anonymous display rules: always show the anonymous badge and anonymous avatar when anonymous donation is selected, even with a custom nickname or while logged in.

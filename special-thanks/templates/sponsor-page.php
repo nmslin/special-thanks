@@ -218,15 +218,20 @@ if ( ! function_exists( 'sl_render_gateway_logo' ) ) {
 				<?php else : ?>
 					<?php foreach ( $initial_list['items'] as $item ) : ?>
 						<?php
-						$initial    = sl_safe_substr( (string) $item['display_name'], 0, 1 );
-						$gw_str     = (string) $item['gateway'];
-						$gw_is_wx   = false !== strpos( $gw_str, 'wxpay' );
-						$gw_is_oth  = ( 'manual_other' === $gw_str );
-						$avatar_url = ( empty( $item['is_anonymous'] ) && ! empty( $item['avatar_url'] ) ) ? (string) $item['avatar_url'] : '';
+						$display_name = trim( (string) ( $item['display_name'] ?? '' ) );
+						if ( $display_name === '' ) {
+							$display_name = '匿名支持者';
+						}
+						$is_anon_row = ( (int) ( $item['user_id'] ?? 0 ) <= 0 ) || ! empty( $item['is_anonymous'] ) || in_array( $display_name, array( '匿名', '匿名支持者' ), true );
+						$initial     = sl_safe_substr( $display_name, 0, 1 );
+						$gw_str      = (string) $item['gateway'];
+						$gw_is_wx    = false !== strpos( $gw_str, 'wxpay' );
+						$gw_is_oth   = ( 'manual_other' === $gw_str );
+						$avatar_url  = ( ! $is_anon_row && (int) ( $item['user_id'] ?? 0 ) > 0 && ! empty( $item['avatar_url'] ) ) ? (string) $item['avatar_url'] : '';
 						?>
 						<li class="sl-ledger-item">
-							<div class="sl-avatar<?php echo ! empty( $item['is_anonymous'] ) ? ' is-anon' : ''; ?>" aria-hidden="true">
-								<?php if ( ! empty( $item['is_anonymous'] ) ) : ?>
+							<div class="sl-avatar<?php echo $is_anon_row ? ' is-anon' : ''; ?>" aria-hidden="true">
+								<?php if ( $is_anon_row ) : ?>
 									<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 								<?php elseif ( $avatar_url !== '' ) : ?>
 									<img class="sl-avatar-img" src="<?php echo esc_url( $avatar_url ); ?>" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="sl-avatar-fallback" style="display:none;"><?php echo esc_html( $initial ); ?></span>
@@ -236,10 +241,8 @@ if ( ! function_exists( 'sl_render_gateway_logo' ) ) {
 							</div>
 							<div class="sl-item-main">
 								<div class="sl-item-meta">
-									<span class="sl-donor-name"><?php echo esc_html( $item['display_name'] ); ?></span>
-									<?php if ( ! empty( $item['is_anonymous'] ) ) : ?>
-										<span class="sl-tag-anon">匿名</span>
-									<?php endif; ?>
+									<span class="sl-donor-name"><?php echo esc_html( $display_name ); ?></span>
+									<?php if ( $is_anon_row ) : ?><span class="sl-tag-anon">匿名</span><?php endif; ?>
 									<span class="sl-item-date"><?php echo esc_html( $item['paid_date'] ); ?></span>
 								</div>
 								<?php if ( ! empty( $item['message'] ) ) : ?>
